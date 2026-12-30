@@ -151,6 +151,6 @@ tests/                  synthetic data generator and end-to-end test
 
 If you use the benchmark, please also cite [OpenRCA](https://github.com/microsoft/OpenRCA#-citation) (Xu et al., ICLR 2025).
 
-## License
+## Acknowledgements
 
-Parts of this repository are derived from OpenRCA (MIT License); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Parts of this repository are derived from [OpenRCA](https://github.com/microsoft/OpenRCA); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
