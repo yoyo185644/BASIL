@@ -143,8 +143,8 @@ tests/                  synthetic data generator and end-to-end test
 
 ```bibtex
 @misc{basil,
-  title  = {BASIL: A Task-Aware Evidence Management System for Microservice Root Cause Analysis},
-  author = {Yao, Yuanyuan and Li, Tianyi and Jin, Zhexin and Chen, Lu and Pedersen, Torben Bach and Xia, Kaiwen and Ang, Yihao and Tung, Anthony K. H.},
+  title  = {An Efficient Root Cause Analysis System for Microservices with Indexed Telemetry and {LLM} Agents},
+  author = {Yao, Yuanyuan and Jin, Zhexin and Li, Tianyi and Ang, Yihao and Xia, Kaiwen and Chen, Lu and Tung, Anthony K. H.},
   note   = {Manuscript}
 }
 ```
