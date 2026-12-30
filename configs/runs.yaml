@@ -1,0 +1,15 @@
+# Agent settings behind the reported results.
+defaults:
+  max_steps: 8        # tool calls per incident
+  temperature: 0.0
+  thinking: false     # model-side thinking / reasoning mode
+  # Adds one paragraph of general knowledge about host faults to the prompt, but only for incidents in which a host is
+  # among the three most changed components.
+  host_hint: false
+
+datasets:
+  Telecom: {}
+  Bank: {}
+  Market/cloudbed-1:
+    host_hint: true   # the reported cloudbed-1 result was produced with the hint, the other three without it
+  Market/cloudbed-2: {}

@@ -1,0 +1,101 @@
+{
+ "dataset": "Telecom",
+ "day_used_for_metric_names": "2020_04_11",
+ "model": "",
+ "mapping": {
+  "CPU fault": {
+   "entity_types": [
+    "os",
+    "docker",
+    "db"
+   ],
+   "metrics": [
+    "CPU_util_pct",
+    "CPU_user_time",
+    "CPU_system_time",
+    "CPU_idle_pct",
+    "Processor_load_1_min",
+    "Processor_load_5_min",
+    "Processor_load_15_min",
+    "container_cpu_used",
+    "CPU_Used_Pct",
+    "Proc_Used_Pct",
+    "Proc_User_Used_Pct"
+   ],
+   "why": "CPU fault directly raises CPU utilization/user+system time and load averages at the host, container, and DB process levels, distinguishing it from network and DB-connection faults."
+  },
+  "db close": {
+   "entity_types": [
+    "db"
+   ],
+   "metrics": [
+    "On_Off_State",
+    "Sess_Connect",
+    "Sess_Active",
+    "Login_Per_Sec",
+    "Session_pct",
+    "Hang",
+    "tnsping_result_time",
+    "Exec_Per_Sec",
+    "TPS_Per_Sec",
+    "User_Commit"
+   ],
+   "why": "A database close shuts the instance down, so the on/off state drops and sessions, logins, and transaction throughput collapse while connections hang or time out."
+  },
+  "db connection limit": {
+   "entity_types": [
+    "db"
+   ],
+   "metrics": [
+    "Sess_Connect",
+    "Sess_Active",
+    "Session_pct",
+    "Login_Per_Sec",
+    "Hang",
+    "Proc_Used_Pct",
+    "PGA_Used_Pct",
+    "PGA_used_total",
+    "DbTime",
+    "tnsping_result_time"
+   ],
+   "why": "Hitting the DB connection limit shows as saturated session counts/percentage, connection/login rate pressure, and hangs or slow DB time from connection refusals."
+  },
+  "network delay": {
+   "entity_types": [
+    "os",
+    "osb",
+    "db"
+   ],
+   "metrics": [
+    "ICMP_ping",
+    "Agent_ping",
+    "Received_queue",
+    "Sent_queue",
+    "System_wait_queue_length",
+    "avg_time",
+    "tnsping_result_time",
+    "Call_Per_Sec",
+    "DbTime"
+   ],
+   "why": "Network delay manifests as elevated ping/RTT, growing send/receive queues, and increased service response/DB time without packet errors."
+  },
+  "network loss": {
+   "entity_types": [
+    "os"
+   ],
+   "metrics": [
+    "Received_errors_packets",
+    "Sent_errors_packets",
+    "Received_packets",
+    "Sent_packets",
+    "Received_queue",
+    "Sent_queue",
+    "ICMP_ping",
+    "Incoming_network_traffic",
+    "Outgoing_network_traffic"
+   ],
+   "why": "Packet loss manifests as rising error/drop counters and queue buildup on the host's network interfaces, distinct from delay (latency) or CPU faults."
+  }
+ },
+ "raw_response_preview": ""
+}

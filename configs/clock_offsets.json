@@ -1,0 +1,18 @@
+{
+ "Telecom": {
+  "offset_s": -43.0,
+  "n_pairs": 87
+ },
+ "Bank": {
+  "offset_s": 0.0,
+  "n_pairs": 102
+ },
+ "Market/cloudbed-1": {
+  "offset_s": 20.0,
+  "n_pairs": 157
+ },
+ "Market/cloudbed-2": {
+  "offset_s": 20.0,
+  "n_pairs": 150
+ }
+}

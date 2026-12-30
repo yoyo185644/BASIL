@@ -1,0 +1,270 @@
+{
+ "dataset": "Market/cloudbed-2",
+ "day_used_for_metric_names": "2022_03_20",
+ "model": "",
+ "mapping": {
+  "container CPU load": {
+   "entity_types": [
+    "pod"
+   ],
+   "metrics": [
+    "container_cpu_usage_seconds",
+    "container_cpu_user_seconds",
+    "container_cpu_system_seconds",
+    "container_cpu_load_average_10s",
+    "container_cpu_cfs_throttled_periods",
+    "container_cpu_cfs_throttled_seconds",
+    "container_tasks_state.running"
+   ],
+   "why": "Container CPU load directly raises container CPU usage/user/system seconds and load average, with CFS throttling and running tasks distinguishing it from memory, I/O, and network faults."
+  },
+  "container memory load": {
+   "entity_types": [
+    "pod"
+   ],
+   "metrics": [
+    "container_memory_usage_MB",
+    "container_memory_working_set_MB",
+    "container_memory_rss",
+    "container_memory_cache",
+    "container_memory_max_usage_MB",
+    "container_memory_failcnt",
+    "container_memory_failures.container.pgfault",
+    "container_memory_failures.container.pgmajfault",
+    "container_spec_memory_limit_MB",
+    "container_memory_swap"
+   ],
+   "why": "Container memory load directly raises container memory usage/working-set/RSS and page-fault/failcnt counters, distinguishing it from CPU, network, and I/O faults."
+  },
+  "container network latency": {
+   "entity_types": [
+    "mesh",
+    "pod"
+   ],
+   "metrics": [
+    "istio_request_duration_milliseconds.http.200.",
+    "istio_request_duration_milliseconds.grpc.200.0.0",
+    "istio_request_duration_milliseconds.grpc.200.2.0",
+    "istio_request_duration_milliseconds.grpc.200.4.0",
+    "istio_request_duration_milliseconds.grpc.200.9.0",
+    "istio_request_duration_milliseconds.grpc.200.13.0",
+    "istio_request_duration_milliseconds.grpc.200.14.0",
+    "istio_tcp_connections_opened.-",
+    "istio_tcp_connections_closed.-",
+    "container_network_receive_packets.eth0",
+    "container_network_transmit_packets.eth0",
+    "container_network_receive_MB.eth0"
+   ],
+   "why": "Container network latency directly inflates service-mesh request duration while packet counts/bytes stay normal and no errors/drops/retransmits appear, distinguishing it from loss, corruption, and retransmission faults."
+  },
+  "container network packet corruption": {
+   "entity_types": [
+    "pod",
+    "mesh"
+   ],
+   "metrics": [
+    "container_network_receive_errors.eth0",
+    "container_network_transmit_errors.eth0",
+    "container_network_receive_packets_dropped.eth0",
+    "container_network_transmit_packets_dropped.eth0",
+    "container_network_receive_packets.eth0",
+    "container_network_transmit_packets.eth0",
+    "istio_request_bytes.http.500.",
+    "istio_requests.http.500.",
+    "istio_request_duration_milliseconds.http.500.",
+    "istio_tcp_received_bytes.UF,URX",
+    "istio_tcp_sent_bytes.UF,URX"
+   ],
+   "why": "Packet corruption manifests as checksum/error counters and dropped packets on the container interface, with elevated 500s and abnormal TCP flags on the service-mesh endpoint, distinguishing it from pure loss (drops without errors) or retransmission (retrans_segs)."
+  },
+  "container network packet retransmission": {
+   "entity_types": [
+    "node",
+    "pod"
+   ],
+   "metrics": [
+    "system.net.tcp.retrans_segs",
+    "system.tcp.retrans_pct",
+    "system.net.tcp.out_segs",
+    "system.net.tcp.in_segs",
+    "container_network_transmit_packets.eth0",
+    "container_network_receive_packets.eth0",
+    "container_network_transmit_errors.eth0",
+    "container_network_receive_errors.eth0"
+   ],
+   "why": "TCP retransmission is directly reflected by rising retransmit segment counts/percentage on the node, with container packet/error counters distinguishing it from loss, corruption, and latency."
+  },
+  "container packet loss": {
+   "entity_types": [
+    "pod",
+    "mesh"
+   ],
+   "metrics": [
+    "container_network_receive_packets_dropped.eth0",
+    "container_network_transmit_packets_dropped.eth0",
+    "container_network_receive_errors.eth0",
+    "container_network_transmit_errors.eth0",
+    "container_network_receive_packets.eth0",
+    "container_network_transmit_packets.eth0",
+    "istio_tcp_connections_closed.UF,URX",
+    "istio_tcp_received_bytes.UF,URX",
+    "istio_tcp_sent_bytes.UF,URX",
+    "istio_requests.http.500.",
+    "istio_request_duration_milliseconds.http.500."
+   ],
+   "why": "Packet loss on a container directly shows as dropped/errored packets on eth0 and, at the mesh level, as abnormal TCP connection closures and failed/5xx request counts."
+  },
+  "container process termination": {
+   "entity_types": [
+    "pod",
+    "mesh"
+   ],
+   "metrics": [
+    "container_last_seen",
+    "container_start_time_seconds",
+    "container_tasks_state.stopped",
+    "container_tasks_state.running",
+    "container_threads",
+    "container_cpu_usage_seconds",
+    "container_memory_working_set_MB",
+    "istio_tcp_connections_closed.-",
+    "istio_tcp_connections_opened.-",
+    "istio_requests.http.500.",
+    "istio_requests.grpc.0.2.0"
+   ],
+   "why": "Process termination is signaled by container_last_seen/start_time resets, stopped tasks, thread/CPU/memory collapse, and mesh connection closures/errors."
+  },
+  "container read I/O load": {
+   "entity_types": [
+    "pod"
+   ],
+   "metrics": [
+    "container_fs_reads./dev/vda1",
+    "container_fs_reads./dev/vda",
+    "container_fs_reads_MB./dev/vda",
+    "container_fs_sector_reads./dev/vda1",
+    "container_fs_read_seconds./dev/vda1",
+    "container_fs_io_time_seconds./dev/vda1",
+    "container_fs_io_time_weighted_seconds./dev/vda1",
+    "container_fs_io_current./dev/vda1",
+    "container_tasks_state.iowaiting"
+   ],
+   "why": "Container read I/O load is directly reflected by elevated read counts/bytes, sector reads, read time and I/O wait on the container's block device, distinguishing it from write I/O and CPU/memory faults."
+  },
+  "container write I/O load": {
+   "entity_types": [
+    "pod"
+   ],
+   "metrics": [
+    "container_fs_writes./dev/vda1",
+    "container_fs_writes./dev/vda",
+    "container_fs_writes_MB./dev/vda",
+    "container_fs_write_seconds./dev/vda1",
+    "container_fs_sector_writes./dev/vda1",
+    "container_fs_writes_merged./dev/vda1",
+    "container_fs_io_time_seconds./dev/vda1",
+    "container_fs_io_time_weighted_seconds./dev/vda1",
+    "container_fs_io_current./dev/vda1",
+    "container_tasks_state.iowaiting"
+   ],
+   "why": "Container write I/O load is directly reflected by elevated write counts/bytes, write time, and I/O wait/queue metrics on the container's block device, distinguishing it from read I/O and CPU/memory faults."
+  },
+  "node CPU load": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.cpu.pct_usage",
+    "system.cpu.user",
+    "system.cpu.system",
+    "system.load.1",
+    "system.load.5",
+    "system.load.15",
+    "system.cpu.iowait"
+   ],
+   "why": "Node CPU load raises node-level CPU utilization and load averages, distinguishing it from CPU spike (short transient) and from disk/memory reasons."
+  },
+  "node CPU spike": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.cpu.pct_usage",
+    "system.cpu.user",
+    "system.cpu.system",
+    "system.cpu.iowait",
+    "system.load.1",
+    "system.load.5",
+    "system.load.15"
+   ],
+   "why": "A node CPU spike directly raises node CPU utilization (user/system) and load averages, distinguishing it from CPU load (sustained) and from disk/memory/network faults."
+  },
+  "node disk read I/O consumption": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.io.r_s",
+    "system.io.rkb_s",
+    "system.io.r_await",
+    "system.io.await",
+    "system.io.svctm",
+    "system.io.util",
+    "system.io.avg_q_sz",
+    "system.cpu.iowait"
+   ],
+   "why": "Node disk read I/O consumption directly raises read throughput (r_s, rkb_s) and read latency/queue/await plus iowait, distinguishing it from write I/O and CPU/memory faults."
+  },
+  "node disk space consumption": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.disk.free",
+    "system.disk.pct_usage",
+    "system.disk.used",
+    "system.fs.inodes.free",
+    "system.fs.inodes.used",
+    "system.fs.inodes.in_use",
+    "system.disk.readonly"
+   ],
+   "why": "Disk space consumption directly reduces free disk/inodes and raises disk used percentage on the node filesystem."
+  },
+  "node disk write I/O consumption": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.io.w_s",
+    "system.io.w_await",
+    "system.io.util",
+    "system.io.avg_q_sz",
+    "system.io.svctm",
+    "system.cpu.iowait",
+    "system.disk.used",
+    "system.disk.pct_usage"
+   ],
+   "why": "Node disk write I/O consumption directly raises write throughput (w_s), write latency (w_await), disk utilization/queue depth, and iowait, distinguishing it from read I/O and space consumption."
+  },
+  "node memory consumption": {
+   "entity_types": [
+    "node"
+   ],
+   "metrics": [
+    "system.mem.used",
+    "system.mem.pct_usage",
+    "system.mem.real.used",
+    "system.mem.real.pct_useage",
+    "system.mem.free",
+    "system.mem.usable",
+    "system.mem.total",
+    "system.swap.used",
+    "system.swap.used_pct",
+    "system.swap.si",
+    "system.swap.so"
+   ],
+   "why": "Node memory consumption directly raises used/real-used memory and swap usage while lowering free/usable memory on the node."
+  }
+ },
+ "raw_response_preview": ""
+}

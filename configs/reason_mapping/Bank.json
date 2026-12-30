@@ -1,0 +1,188 @@
+{
+ "dataset": "Bank",
+ "day_used_for_metric_names": "2021_03_04",
+ "model": "",
+ "mapping": {
+  "JVM Out of Memory (OOM) Heap": {
+   "entity_types": [
+    "ig",
+    "mg",
+    "tomcat"
+   ],
+   "metrics": [
+    "JVM-Memory_7778_JVM_Memory_HeapMemoryUsed",
+    "JVM-Memory_7778_JVM_Memory_HeapMemoryUsage",
+    "JVM-Memory_7778_JVM_Memory_HeapMemoryMax",
+    "JVM-Memory_7778_JVM_Memory_NoHeapMemoryUsed",
+    "JVM-Memory_7779_JVM_Memory_HeapMemoryUsed",
+    "JVM-Memory_7779_JVM_Memory_HeapMemoryUsage",
+    "JVM-Memory_7779_JVM_Memory_HeapMemoryMax",
+    "JVM-Memory_7779_JVM_Memory_NoHeapMemoryUsed",
+    "Tomcat-MEMORY_7441-MEMORY_JVMUsedMemory",
+    "Tomcat-MEMORY_7441-MEMORY_JVMMemoryUsedPercent",
+    "Tomcat-MEMORY_7441-MEMORY_JVMFreeMemory",
+    "Tomcat-MEMORY_7441-MEMORY_JVMMaxMemory"
+   ],
+   "why": "Heap OOM is directly reflected by JVM heap used/usage approaching max and shrinking free memory, distinct from CPU, disk, and network faults."
+  },
+  "high CPU usage": {
+   "entity_types": [
+    "tomcat",
+    "apache",
+    "mg",
+    "ig",
+    "mysql",
+    "redis"
+   ],
+   "metrics": [
+    "OSLinux-CPU_CPU_CPUCpuUtil",
+    "OSLinux-CPU_CPU_CPULoad",
+    "OSLinux-CPU_CPU_CPUUserTime",
+    "OSLinux-CPU_CPU_CPUSysTime",
+    "OSLinux-CPU_CPU_CPUidleutil",
+    "OSLinux-CPU_CPU-0_SingleCpuUtil",
+    "OSLinux-CPU_CPU-1_SingleCpuUtil",
+    "OSLinux-CPU_CPU-2_SingleCpuUtil",
+    "OSLinux-CPU_CPU-3_SingleCpuUtil",
+    "OSLinux-OSLinux_PROCESS_zabbix-zabbix_agentd_PROCPPCPUPerc"
+   ],
+   "why": "Host/OS CPU utilization, load, user/sys time and per-core utilization rise directly when the CPU is saturated, while idle falls; these separate it from JVM CPU load and memory/disk/network faults."
+  },
+  "high JVM CPU load": {
+   "entity_types": [
+    "ig",
+    "mg"
+   ],
+   "metrics": [
+    "JVM-Operating System_7778_JVM_JVM_CPULoad",
+    "JVM-Operating System_7779_JVM_JVM_CPULoad",
+    "OSLinux-CPU_CPU_CPUCpuUtil",
+    "OSLinux-CPU_CPU_CPULoad",
+    "OSLinux-CPU_CPU_CPUUserTime",
+    "OSLinux-CPU_CPU_CPUSysTime",
+    "OSLinux-CPU_CPU_CPUidleutil",
+    "OSLinux-CPU_CPU-0_SingleCpuUtil",
+    "OSLinux-CPU_CPU-2_SingleCpuUtil"
+   ],
+   "why": "JVM CPU load is directly reflected by the JVM process CPU load metric plus host CPU utilization/user/sys time and per-core utilization rising while idle drops, distinguishing it from generic host CPU usage and memory/IO faults."
+  },
+  "high disk I/O read usage": {
+   "entity_types": [
+    "mysql"
+   ],
+   "metrics": [
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sda_DSKRead",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sda_DSKRTps",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sda_DSKPercentBusy",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sda_DSKAvgServ",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdb_DSKRead",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdb_DSKRTps",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdb_DSKPercentBusy",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdc_DSKRead",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdc_DSKRTps",
+    "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sdc_DSKPercentBusy",
+    "OSLinux-CPU_CPU_CPUWio",
+    "Mysql-MySQL_3306_Innodb data reads"
+   ],
+   "why": "High disk read I/O shows as elevated disk read throughput/read IOPS, disk busy and service time, plus CPU I/O-wait and InnoDB data reads, distinguishing it from write, space, CPU, memory and network faults."
+  },
+  "high disk space usage": {
+   "entity_types": [
+    "apache",
+    "ig",
+    "mg",
+    "mysql",
+    "redis",
+    "tomcat"
+   ],
+   "metrics": [
+    "OSLinux-OSLinux_FILESYSTEM_-_FSUsedSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-_FSAvailableSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-_FSCapacity",
+    "OSLinux-OSLinux_FILESYSTEM_-_FSInodeUsedPercent",
+    "OSLinux-OSLinux_FILESYSTEM_-home_FSUsedSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-home_FSAvailableSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-tmp_FSUsedSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-tmp_FSAvailableSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-mysql_FSUsedSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-mysqldata_FSUsedSpace",
+    "OSLinux-OSLinux_FILESYSTEM_-tomcat_FSUsedSpace",
+    "OSLinux-OSLinux_FILE_-home-zabbix_DirSizeMB"
+   ],
+   "why": "High disk space usage directly manifests as elevated filesystem used space, reduced available space, and high inode usage on the host's mounted filesystems."
+  },
+  "high memory usage": {
+   "entity_types": [
+    "tomcat",
+    "ig",
+    "mg",
+    "apache",
+    "mysql",
+    "redis",
+    "dockera",
+    "dockerb"
+   ],
+   "metrics": [
+    "Tomcat-MEMORY_7441-MEMORY_JVMMemoryUsedPercent",
+    "Tomcat-MEMORY_7441-MEMORY_JVMUsedMemory",
+    "Tomcat-MEMORY_7441-MEMORY_JVMFreeMemory",
+    "Tomcat-MEMORY_7441-MEMORY_JVMTotalMemory",
+    "JVM-Memory_7778_JVM_Memory_HeapMemoryUsage",
+    "JVM-Memory_7778_JVM_Memory_HeapMemoryUsed",
+    "JVM-Memory_7779_JVM_Memory_HeapMemoryUsage",
+    "JVM-Memory_7779_JVM_Memory_HeapMemoryUsed",
+    "OSLinux-OSLinux_MEMORY_MEMORY_MEMUsedMemPerc",
+    "OSLinux-OSLinux_MEMORY_MEMORY_MEMFreeMem",
+    "OSLinux-OSLinux_MEMORY_MEMORY_UserMem",
+    "OSLinux-OSLinux_PROCESS_PROCESS_PROCPPMemPerc"
+   ],
+   "why": "High memory usage directly raises JVM heap/used memory and host/process memory utilization (used %, free memory down, process RSS %), distinguishing it from CPU, disk, and network faults."
+  },
+  "network latency": {
+   "entity_types": [
+    "servicetest",
+    "tomcat",
+    "ig",
+    "mg",
+    "redis"
+   ],
+   "metrics": [
+    "mrt",
+    "rr",
+    "sr",
+    "cnt",
+    "Tomcat-Requests_7441-\"http-nio-8003\"_ProcessingTimeRequestInfo",
+    "Tomcat-Requests_7441-\"http-nio-8003\"_MaxTimeRequestInfo",
+    "OSLinux-OSLinux_NETWORK_ens160_NETBandwidthUtil",
+    "OSLinux-OSLinux_NETWORK_ens160_NETKBTotalPerSec",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TCP-CLOSE-WAIT",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TCP-FIN-WAIT",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TotalTcpConnNum",
+    "Mysql-MySQL_3306_GetResponseTimeOfMysqld"
+   ],
+   "why": "Network latency directly raises service response/round-trip times (mrt/rr/sr) and request processing/max times, with TCP connection buildup and bandwidth saturation as supporting signals, while leaving CPU/memory/disk mechanisms untouched."
+  },
+  "network packet loss": {
+   "entity_types": [
+    "tomcat",
+    "mg",
+    "ig",
+    "redis"
+   ],
+   "metrics": [
+    "OSLinux-OSLinux_NETWORK_ens160_NETInErr",
+    "OSLinux-OSLinux_NETWORK_ens160_NETInErrPrc",
+    "OSLinux-OSLinux_NETWORK_ens160_NETOutErr",
+    "OSLinux-OSLinux_NETWORK_ens160_NETOutErrPrcc",
+    "OSLinux-OSLinux_NETWORK_ens160_NETPacketsIn",
+    "OSLinux-OSLinux_NETWORK_ens160_NETPacketsOut",
+    "OSLinux-OSLinux_NETWORK_ens160_NETKBTotalPerSec",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TCP-CLOSE-WAIT",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TCP-FIN-WAIT",
+    "OSLinux-OSLinux_NETWORK_NETWORK_TotalTcpConnNum"
+   ],
+   "why": "Packet loss manifests as rising NIC in/out error counters and error percentages on the host interface, with TCP connection churn (CLOSE-WAIT/FIN-WAIT) and reduced throughput, distinguishing it from latency (no error counters) and CPU/memory/disk faults."
+  }
+ },
+ "raw_response_preview": ""
+}
