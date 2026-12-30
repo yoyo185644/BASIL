@@ -1,6 +1,6 @@
 # BASIL
 
-Code for **BASIL: A Task-Aware Evidence Management System for Microservice Root Cause Analysis**.
+Code for **BASIL**, from the paper *An Efficient Root Cause Analysis System for Microservices with Indexed Telemetry and LLM Agents*.
 
 BASIL diagnoses microservice incidents with an LLM agent that never reads raw telemetry. Metrics, logs and traces are first turned into a compact evidence index; the agent then answers a query ("what failed between 14:00 and 14:30, when, and why?") by calling a few small tools over that index.
 
